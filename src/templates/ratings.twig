@@ -1,0 +1,41 @@
+{% extends '_layouts/cp' %}
+{% set title = 'Ratings'|t('urgesta-stars') %}
+{% set selectedSubnavItem = 'ratings' %}
+
+{% block content %}
+  {% if rows|length %}
+    <table class="data fullwidth">
+      <thead>
+        <tr>
+          <th>{{ 'Entry'|t('urgesta-stars') }}</th>
+          <th>{{ 'Average'|t('urgesta-stars') }}</th>
+          <th>{{ 'Votes'|t('urgesta-stars') }}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+          <tr>
+            <td>{% if r.entry %}<a href="{{ r.entry.cpEditUrl }}">{{ r.entry.title }}</a>{% else %}<em>#{{ r.elementId }} ({{ 'deleted'|t('urgesta-stars') }})</em>{% endif %}</td>
+            <td>{{ r.average is null ? '-' : r.average ~ (mode == 'thumbs' ? '% liked' : ' out of 5') }}</td>
+            <td>{{ r.count }}</td>
+            <td>
+              {% if canManage %}
+              <form method="post" accept-charset="UTF-8" style="margin:0">
+                {{ csrfInput() }}
+                {{ actionInput('urgesta-stars/ratings/reset') }}
+                {{ redirectInput('urgesta-stars') }}
+                {{ hiddenInput('elementId', r.elementId) }}
+                {{ hiddenInput('siteId', r.siteId) }}
+                <button type="submit" class="btn small" onclick="return confirm('Remove every vote on this entry? This cannot be undone.')">{{ 'Reset'|t('urgesta-stars') }}</button>
+              </form>
+              {% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="zilch">{{ 'No votes yet.'|t('urgesta-stars') }}</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,30 @@
+{% import '_includes/forms' as forms %}
+
+{{ forms.selectField({
+  label: 'Rating style'|t('urgesta-stars'),
+  instructions: 'Five stars, or thumbs up and down.'|t('urgesta-stars'),
+  id: 'mode', name: 'mode', value: settings.mode,
+  options: [{ label: 'Stars (1 to 5)', value: 'stars' }, { label: 'Thumbs (up or down)', value: 'thumbs' }],
+  warning: (config.mode is defined ? 'This is set in config/urgesta-stars.php.'|t('urgesta-stars') : null)
+}) }}
+
+{{ forms.lightswitchField({
+  label: 'Print schema.org AggregateRating'|t('urgesta-stars'),
+  instructions: 'Off by default. When on, craft.stars.schema(entry) prints the markup, from real votes only, and only for stars.'|t('urgesta-stars'),
+  id: 'enableSchema', name: 'enableSchema', on: settings.enableSchema
+}) }}
+
+{{ forms.textField({
+  label: 'Fewest votes before the schema is printed'|t('urgesta-stars'),
+  id: 'minVotesForSchema', name: 'minVotesForSchema', value: settings.minVotesForSchema, type: 'number', size: 5
+}) }}
+
+{{ forms.textField({
+  label: 'Votes one voter can cast a minute'|t('urgesta-stars'),
+  id: 'votesPerVoterPerMinute', name: 'votesPerVoterPerMinute', value: settings.votesPerVoterPerMinute, type: 'number', size: 5
+}) }}
+
+{{ forms.textField({
+  label: 'Votes one entry can take a minute, from everyone'|t('urgesta-stars'),
+  id: 'votesPerEntryPerMinute', name: 'votesPerEntryPerMinute', value: settings.votesPerEntryPerMinute, type: 'number', size: 5
+}) }}

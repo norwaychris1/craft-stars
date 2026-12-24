@@ -1,0 +1,49 @@
+{
+  "name": "urgesta/craft-stars",
+  "description": "Star or thumbs ratings for Craft entries, one vote per browser, no IP address stored.",
+  "type": "craft-plugin",
+  "keywords": [
+    "craft",
+    "craftcms",
+    "plugin",
+    "rating",
+    "stars",
+    "reviews",
+    "votes"
+  ],
+  "license": "proprietary",
+  "authors": [
+    {
+      "name": "Urgesta AS"
+    }
+  ],
+  "require": {
+    "php": ">=8.2",
+    "craftcms/cms": "^5.0.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^10.5 || ^11.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "urgesta\\stars\\": "src/"
+    }
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "urgesta\\stars\\tests\\": "tests/"
+    }
+  },
+  "extra": {
+    "handle": "urgesta-stars",
+    "name": "Entry Stars",
+    "developer": "Urgesta AS",
+    "documentationUrl": "https://github.com/norwaychris1/craft-stars/blob/main/README.md",
+    "class": "urgesta\\stars\\Plugin",
+    "changelogUrl": "https://raw.githubusercontent.com/norwaychris1/craft-stars/main/CHANGELOG.md"
+  },
+  "support": {
+    "issues": "https://github.com/norwaychris1/craft-stars/issues",
+    "docs": "https://github.com/norwaychris1/craft-stars/blob/main/README.md"
+  }
+}

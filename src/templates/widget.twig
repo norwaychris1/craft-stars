@@ -1,0 +1,44 @@
+<div class="urgesta-stars" id="{{ id }}" data-mode="{{ mode }}">
+  <div class="urgesta-stars__buttons" role="group" aria-label="{{ 'Rate this'|t('urgesta-stars') }}">
+    {% if mode == 'thumbs' %}
+      <button type="button" data-value="1" aria-label="{{ 'Thumbs up'|t('urgesta-stars') }}">&#128077;</button>
+      <button type="button" data-value="0" aria-label="{{ 'Thumbs down'|t('urgesta-stars') }}">&#128078;</button>
+    {% else %}
+      {% for n in 1..5 %}
+        <button type="button" data-value="{{ n }}" aria-label="{{ n }} {{ n == 1 ? 'star'|t('urgesta-stars') : 'stars'|t('urgesta-stars') }}">&#9734;</button>
+      {% endfor %}
+    {% endif %}
+  </div>
+  <p class="urgesta-stars__summary" aria-live="polite">
+    {%- if count == 0 -%}
+      {{ 'No votes yet'|t('urgesta-stars') }}
+    {%- elseif mode == 'thumbs' -%}
+      {{ average }}% liked, {{ count }} {{ count == 1 ? 'vote' : 'votes' }}
+    {%- else -%}
+      {{ average }} out of 5, {{ count }} {{ count == 1 ? 'vote' : 'votes' }}
+    {%- endif -%}
+  </p>
+</div>
+<script>
+(function () {
+  var box = document.getElementById({{ id|json_encode|raw }});
+  if (!box || box.dataset.ready) return;
+  box.dataset.ready = '1';
+  var summary = box.querySelector('.urgesta-stars__summary');
+  box.querySelectorAll('button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var body = new URLSearchParams({ elementId: {{ elementId }}, siteId: {{ siteId }}, token: {{ token|json_encode|raw }}, value: b.dataset.value });
+      fetch({{ url|json_encode|raw }}, { method: 'POST', body: body, credentials: 'same-origin', headers: { 'Accept': 'application/json' } })
+        .then(function (r) { return r.json(); })
+        .then(function (d) {
+          if (!d.ok) { summary.textContent = d.error || 'Your vote was not counted.'; return; }
+          summary.textContent = d.mode === 'thumbs'
+            ? d.average + '% liked, ' + d.count + (d.count === 1 ? ' vote' : ' votes')
+            : d.average + ' out of 5, ' + d.count + (d.count === 1 ? ' vote' : ' votes');
+          box.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); if (d.mode !== 'thumbs') { x.innerHTML = Number(x.dataset.value) <= Number(b.dataset.value) ? '&#9733;' : '&#9734;'; } });
+        })
+        .catch(function () { summary.textContent = 'Your vote was not counted.'; });
+    });
+  });
+})();
+</script>
