@@ -1,5 +1,10 @@
 # Release Notes for Entry Stars, for Craft
 
+## 1.0.1 - 2026-12-25
+
+### Changed
+- Store keywords: star rating, ratings, thumbs up and entry rating added. No change to how the plugin works.
+
 ## 1.0.0 - 2026-12-25
 
 ### Added

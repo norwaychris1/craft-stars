@@ -9,7 +9,11 @@
     "rating",
     "stars",
     "reviews",
-    "votes"
+    "votes",
+    "star rating",
+    "ratings",
+    "thumbs up",
+    "entry rating"
   ],
   "license": "proprietary",
   "authors": [
